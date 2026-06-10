@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aracari Mundial 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --off-white: #f0f0f0;
+      --gray: #111111;
+      --gray2: #1c1c1c;
+      --gray3: #2a2a2a;
+      --muted: #555555;
+      --lighter: #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--gray2);
+      position: sticky;
+      top: 0;
+      background: var(--black);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo sup {
+      font-size: 9px;
+      font-weight: 400;
+      vertical-align: super;
+      opacity: 0.6;
+    }
+
+    .nav-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--lighter);
+      letter-spacing: 0.05em;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 40px 60px;
+      border-bottom: 1px solid var(--gray2);
+    }
+
+    .hero-title-row {
+      margin-bottom: 48px;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--lighter);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(56px, 8vw, 120px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--lighter);
+      max-width: 380px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 14px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: background 0.15s, transform 0.15s;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: var(--off-white);
+      transform: translateY(-1px);
+    }
+
+    .btn-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--black);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SEARCH SECTION */
+    .search-section {
+      padding: 80px 40px;
+      border-bottom: 1px solid var(--gray2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .search-left {}
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--lighter);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--lighter);
+      line-height: 1.65;
+    }
+
+    .search-right {
+      padding-top: 4px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--gray3);
+      padding: 16px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+      letter-spacing: -0.01em;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--white);
+    }
+
+    .search-result {
+      margin-top: 40px;
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-result.show { display: block; }
+
+    .result-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--lighter);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .result-team {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--lighter);
+      margin-bottom: 28px;
+    }
+
+    .no-result {
+      margin-top: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      display: none;
+    }
+    .no-result.show { display: block; }
+
+    /* TEAMS */
+    .teams-section {
+      padding: 80px 40px;
+    }
+
+    .teams-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gray2);
+    }
+
+    .teams-header .section-title { margin-bottom: 0; }
+
+    .teams-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gray2);
+      border: 1px solid var(--gray2);
+    }
+
+    .team-card {
+      background: var(--black);
+      padding: 36px 32px;
+    }
+
+    .team-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .team-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      line-height: 1.1;
+    }
+
+    .member-list { list-style: none; }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-top: 1px solid var(--gray2);
+    }
+
+    .member-item:last-child {
+      border-bottom: 1px solid var(--gray2);
+    }
+
+    .member-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .expert-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid var(--gray3);
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--gray2);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 48px; min-height: auto; gap: 32px; }
+      .hero-right { padding-bottom: 0; }
+      .hero-desc { max-width: 100%; }
+      .search-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .teams-section { padding: 60px 24px; }
+      .teams-grid { grid-template-columns: 1fr; }
+      .team-card { padding: 28px 24px; }
+      footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+      .teams-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">aracari studios<sup>®</sup></span>
+    <span class="nav-tag">mundial 2026</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-title-row">
+      <p class="hero-eyebrow">✦ Aracari Studios · El Salvador · 2026</p>
+      <h1 class="hero-title">MUNDIAL<br>2026</h1>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-left"></div>
+      <div class="hero-right">
+        <p class="hero-desc">La dinámica interna de Aracari para el mundial. Busca tu nombre, conoce tu equipo y únete a la plataforma.</p>
+        <a href="https://ara-world-cup.aracari.workers.dev/" target="_blank" class="btn-primary">
+          <span class="btn-dot"></span>
+          Entrar a la plataforma
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="search-left">
+      <p class="section-eyebrow">Tu asignación</p>
+      <h2 class="section-title">¿En qué equipo estás?</h2>
+      <p class="section-desc">Escribe tu nombre para ver a qué equipo perteneces antes de entrar a la plataforma.</p>
+    </div>
+    <div class="search-right">
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Escribe tu nombre..."
+        autocomplete="off"
+      />
+      <div class="search-result" id="searchResult">
+        <p class="result-label">Tu equipo es</p>
+        <p class="result-name" id="resultName"></p>
+        <p class="result-team" id="resultTeam"></p>
+        <a href="https://ara-world-cup.aracari.workers.dev/" target="_blank" class="btn-primary">
+          <span class="btn-dot"></span>
+          Unirme al equipo
+        </a>
+      </div>
+      <p class="no-result" id="noResult">// nombre no encontrado. intenta con tu apellido.</p>
+    </div>
+  </section>
+
+  <!-- TEAMS -->
+  <section class="teams-section">
+    <div class="teams-header">
+      <div>
+        <p class="section-eyebrow">Alineaciones</p>
+        <h2 class="section-title">Los equipos</h2>
+      </div>
+      <span class="teams-count">30 participantes · 3 equipos</span>
+    </div>
+
+    <div class="teams-grid">
+
+      <!-- TEAM 1 -->
+      <div class="team-card">
+        <p class="team-num">[01]</p>
+        <p class="team-name">404 Not<br>Found FC</p>
+        <ul class="member-list">
+          <li class="member-item"><span class="member-name">Kevin Montano</span></li>
+          <li class="member-item"><span class="member-name">Alejandra Alvarado</span></li>
+          <li class="member-item"><span class="member-name">Guillermo Lemus</span></li>
+          <li class="member-item"><span class="member-name">Andrea Zaldaña</span></li>
+          <li class="member-item"><span class="member-name">Byron Hernández</span></li>
+          <li class="member-item"><span class="member-name">David Ruano</span></li>
+          <li class="member-item"><span class="member-name">José Agreda</span></li>
+          <li class="member-item"><span class="member-name">Lourdes Aguilar</span></li>
+          <li class="member-item"><span class="member-name">Milton Mayorga</span></li>
+          <li class="member-item"><span class="member-name">Sofía Alexandra Reyes</span></li>
+        </ul>
+      </div>
+
+      <!-- TEAM 2 -->
+      <div class="team-card">
+        <p class="team-num">[02]</p>
+        <p class="team-name">System<br>Prompt FC</p>
+        <ul class="member-list">
+          <li class="member-item"><span class="member-name">Christian Pleitez</span></li>
+          <li class="member-item"><span class="member-name">Kelvin Miranda</span></li>
+          <li class="member-item"><span class="member-name">Rodrigo Morán</span></li>
+          <li class="member-item"><span class="member-name">Gabriela Solórzano</span></li>
+          <li class="member-item"><span class="member-name">Gerardo González</span></li>
+          <li class="member-item"><span class="member-name">Henry Arevalo</span></li>
+          <li class="member-item"><span class="member-name">José Rodrigo Merino</span></li>
+          <li class="member-item"><span class="member-name">María Fernanda Tejada</span></li>
+          <li class="member-item"><span class="member-name">Nestor Adonay</span></li>
+          <li class="member-item"><span class="member-name">Wilber Grijalva</span></li>
+        </ul>
+      </div>
+
+      <!-- TEAM 3 -->
+      <div class="team-card">
+        <p class="team-num">[03]</p>
+        <p class="team-name">Git Push<br>FC</p>
+        <ul class="member-list">
+          <li class="member-item"><span class="member-name">Rubén Aquino</span></li>
+          <li class="member-item"><span class="member-name">Gustavo Martínez</span></li>
+          <li class="member-item"><span class="member-name">Nelson Lopez</span></li>
+          <li class="member-item"><span class="member-name">Wiliam Ruíz</span></li>
+          <li class="member-item"><span class="member-name">Joe Valle</span></li>
+          <li class="member-item"><span class="member-name">José Valle</span></li>
+          <li class="member-item"><span class="member-name">Kriscia Ruiz</span></li>
+          <li class="member-item"><span class="member-name">Mario Colocho</span></li>
+          <li class="member-item"><span class="member-name">Sophia Marín</span></li>
+          <li class="member-item"><span class="member-name">Walter Zetino</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">aracari studios<sup style="font-size:9px;font-weight:400;opacity:.5">®</sup></span>
+    <span class="footer-copy">© 2026 · mundial aracari</span>
+  </footer>
+
+  <script>
+    const members = [
+      { name: "Kevin Montano", team: "404 Not Found FC" },
+      { name: "Alejandra Alvarado", team: "404 Not Found FC" },
+      { name: "Guillermo Lemus", team: "404 Not Found FC" },
+      { name: "Andrea Zaldaña", team: "404 Not Found FC" },
+      { name: "Byron Hernández", team: "404 Not Found FC" },
+      { name: "David Ruano", team: "404 Not Found FC" },
+      { name: "José Agreda", team: "404 Not Found FC" },
+      { name: "Lourdes Aguilar", team: "404 Not Found FC" },
+      { name: "Milton Mayorga", team: "404 Not Found FC" },
+      { name: "Sofía Alexandra Reyes", team: "404 Not Found FC" },
+      { name: "Christian Pleitez", team: "System Prompt FC" },
+      { name: "Kelvin Miranda", team: "System Prompt FC" },
+      { name: "Rodrigo Morán", team: "System Prompt FC" },
+      { name: "Gabriela Solórzano", team: "System Prompt FC" },
+      { name: "Gerardo González", team: "System Prompt FC" },
+      { name: "Henry Arevalo", team: "System Prompt FC" },
+      { name: "José Rodrigo Merino", team: "System Prompt FC" },
+      { name: "María Fernanda Tejada", team: "System Prompt FC" },
+      { name: "Nestor Adonay", team: "System Prompt FC" },
+      { name: "Wilber Grijalva", team: "System Prompt FC" },
+      { name: "Rubén Aquino", team: "Git Push FC" },
+      { name: "Gustavo Martínez", team: "Git Push FC" },
+      { name: "Nelson Lopez", team: "Git Push FC" },
+      { name: "Wiliam Ruíz", team: "Git Push FC" },
+      { name: "Joe Valle", team: "Git Push FC" },
+      { name: "José Valle", team: "Git Push FC" },
+      { name: "Kriscia Ruiz", team: "Git Push FC" },
+      { name: "Mario Colocho", team: "Git Push FC" },
+      { name: "Sophia Marín", team: "Git Push FC" },
+      { name: "Walter Zetino", team: "Git Push FC" },
+    ];
+
+    const normalize = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    const input = document.getElementById("searchInput");
+    const resultBox = document.getElementById("searchResult");
+    const resultName = document.getElementById("resultName");
+    const resultTeam = document.getElementById("resultTeam");
+    const noResult = document.getElementById("noResult");
+
+    input.addEventListener("input", () => {
+      const q = normalize(input.value.trim());
+      resultBox.classList.remove("show");
+      noResult.classList.remove("show");
+      if (q.length < 2) return;
+      const match = members.find(m => normalize(m.name).includes(q));
+      if (match) {
+        resultName.textContent = match.name;
+        resultTeam.textContent = match.team;
+        resultBox.classList.add("show");
+      } else {
+        noResult.classList.add("show");
+      }
+    });
+  </script>
+
+</body>
+</html>
